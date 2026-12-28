@@ -1,0 +1,43 @@
+[package]
+name = "turnfwd"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+authors = ["lookas <15031653+hilookas@users.noreply.github.com>"]
+license = "MIT OR Apache-2.0"
+description = "Expose local TCP ports through standard RFC 6062 TURN / TURNS servers (like ssh -R over TURN)."
+repository = "https://github.com/hilookas/turnfwd"
+homepage = "https://github.com/hilookas/turnfwd"
+documentation = "https://docs.rs/turnfwd"
+readme = "README.md"
+keywords = ["turn", "turns", "stun", "port-forwarding", "tunnel"]
+categories = ["command-line-utilities", "network-programming"]
+exclude = [".github/"]
+
+[lib]
+name = "turnfwd"
+path = "src/lib.rs"
+
+[[bin]]
+name = "turnfwd"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+base64 = "0.22"
+clap = { version = "4.5", features = ["derive", "env"] }
+hmac = "0.12"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+rustls-native-certs = "0.8"
+rustls-pki-types = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha1 = "0.10"
+thiserror = "2"
+tokio = { version = "1.38", features = ["io-util", "macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+turn-types = "0.8"
+url = "2.5"
+webpki-roots = "0.26"
